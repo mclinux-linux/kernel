@@ -1,0 +1,7 @@
+table Icon
+  Caption: MC
+  Icon: @ICON_GAME@
+  Width: 48
+  Height: 48
+  Command[0]: xterm -e mc
+end

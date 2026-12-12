@@ -1,0 +1,4 @@
+# Auto-start the Plasma-look desktop on the first virtual console.
+if [ -z "$DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  exec startx
+fi

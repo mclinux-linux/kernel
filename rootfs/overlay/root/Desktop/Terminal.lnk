@@ -1,0 +1,7 @@
+table Icon
+  Caption: Terminal
+  Icon: @ICON_TERM@
+  Width: 48
+  Height: 48
+  Command[0]: xterm
+end

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=CraftFetch
+Comment=CraftLinux system info
+Exec=xterm -e sh -c 'craftfetch; exec sh'
+Icon=help-about
+Categories=System;

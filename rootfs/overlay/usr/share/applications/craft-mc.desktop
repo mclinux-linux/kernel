@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MC
+Comment=Midnight Commander - MC in MC
+Exec=xterm -e mc
+Icon=applications-games
+Categories=System;FileManager;

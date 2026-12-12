@@ -1,0 +1,9 @@
+#!/bin/sh
+# CraftLinux desktop autostart (runs inside openbox-session).
+if [ -f /usr/share/craftlinux/wallpaper.png ]; then
+  feh --bg-fill /usr/share/craftlinux/wallpaper.png &
+else
+  xsetroot -solid "#1d4e89" &
+fi
+craftpanel &
+idesk &

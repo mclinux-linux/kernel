@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Power Off
+Comment=Stop the CraftLinux guest
+Exec=poweroff
+Icon=system-shutdown
+Categories=System;

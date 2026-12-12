@@ -1,0 +1,7 @@
+table Icon
+  Caption: CraftFetch
+  Icon: @ICON_INFO@
+  Width: 48
+  Height: 48
+  Command[0]: xterm -e sh -c 'craftfetch; exec sh'
+end

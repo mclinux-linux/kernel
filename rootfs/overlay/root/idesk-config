@@ -1,0 +1,19 @@
+table Config
+  FontName: DejaVu Sans
+  FontSize: 9
+  FontColor: #FFFFFF
+  Locked: false
+  Transparency: 0
+  Shadow: true
+  ShadowColor: #000000
+  ShadowX: 1
+  ShadowY: 2
+  Bold: false
+  ClickDelay: 300
+  IconSnap: true
+  SnapWidth: 60
+  SnapHeight: 80
+  SnapOrigin: TopLeft
+  CaptionPlacement: Bottom
+  CaptionOnHover: false
+end

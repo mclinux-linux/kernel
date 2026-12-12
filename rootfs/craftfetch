@@ -1,0 +1,14 @@
+#!/bin/sh
+# craftfetch — CraftLinux neofetch in ~30 lines of POSIX sh.
+echo "         _nnnn_"
+echo "        dGGGGMMb      root@$(hostname)"
+echo "       @p~qp~~qMb     -------------"
+echo "       M|@||@) M|     OS: $(cat /etc/craftlinux-release 2>/dev/null | grep '^PRETTY_NAME=' | cut -d'\"' -f2)"
+echo "       @,----.JM|     Kernel: $(uname -sr)"
+echo "      JS^\\__/  qKL    Uptime: $(cut -d' ' -f1 /proc/uptime | cut -d. -f1)s"
+echo "     dZP        qKRb   Shell: $(basename "$SHELL")"
+echo "    dZP          qKRb  Model: $(cat /boot/craft-vm.dts 2>/dev/null | grep 'model' | head -n 1 | sed 's/^ *//')"
+echo "   qKRb         dZPq  CPU: $(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ //')"
+echo "   qKRb      qKRb     Mem: $(awk '/MemTotal/{t=$2} /MemAvailable/{a=$2} END{printf \"%dMiB / %dMiB\", (t-a)/1024, t/1024}' /proc/meminfo)"
+echo "    qKRb   qKRb"
+echo "     qKRq_"

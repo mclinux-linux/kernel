@@ -1,0 +1,4 @@
+Welcome to CraftLinux 1.21.11 (Fabric Modded) - real CI-built kernel.
+Graphical session starts on tty1 (Openbox, Plasma look). Serial console: ttyAMA0.
+Useful: craftfetch, cmatrix, mc (Midnight Commander), cat /etc/craftlinux-release.
+No network in this VM by design. 'poweroff' from the desktop menu stops the guest.

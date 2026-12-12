@@ -1,0 +1,3 @@
+#!/bin/sh
+# CraftLinux graphical session: Openbox + craftpanel (from-scratch) + idesk icons.
+exec openbox-session

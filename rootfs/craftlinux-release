@@ -1,0 +1,10 @@
+NAME=CraftLinux
+VERSION=1.21.11 (Fabric Modded)
+ID=craftlinux
+ID_LIKE=debian
+PRETTY_NAME="CraftLinux 1.21.11 (Fabric Modded)"
+HOME_URL="https://perchance.org/"
+SUPPORT_URL="https://perchance.org/"
+BUG_REPORT_URL="https://perchance.org/"
+KERNEL_BUILT_BY=ci-runner
+GUEST_MODEL="Minecraft 1.21.11 (Fabric Modded)"
