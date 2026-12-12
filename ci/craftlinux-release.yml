@@ -1,0 +1,64 @@
+name: CraftLinux release
+
+# Tag-triggered publisher: push a tag like `craftlinux-v1` and this rebuilds
+# everything from scratch, then publishes the GitHub Release whose assets
+# the mod downloads at runtime. Kept separate from craftlinux.yml because
+# tag pushes combined with `paths:` filters are silently skipped by GitHub.
+#
+# Install: see ci/craftlinux.yml header (copy both files to .github/workflows/).
+
+on:
+  push:
+    tags:
+      - "craftlinux-v*"
+  workflow_dispatch:
+    inputs:
+      kernel_version:
+        description: "Kernel version (longterm)"
+        required: false
+        default: "6.18.67"
+
+env:
+  KERNEL_VERSION: ${{ inputs.kernel_version || '6.18.67' }}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bc bison flex \
+            libssl-dev libelf-dev xz-utils wget mtools dosfstools fdisk \
+            e2fsprogs qemu-utils gcc-aarch64-linux-gnu debootstrap \
+            qemu-user-static qemu-efi-aarch64 imagemagick
+
+      - name: Syntax-check helper scripts
+        run: |
+          chmod +x ci/*.sh kernel/*.sh rootfs/*.sh esp/*.sh build.sh \
+            rootfs/overlay/root/config/openbox/autostart
+          bash -n ci/build-all.sh
+          bash -n kernel/build-kernel.sh
+          bash -n rootfs/build-rootfs.sh
+          bash -n esp/build-esp.sh
+
+      - name: Build kernel + rootfs + disk image
+        run: ./ci/build-all.sh
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          ls -la dist/
+          cat dist/SHA256SUMS
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --title "CraftLinux $TAG (kernel ${{ env.KERNEL_VERSION }})" \
+              --notes "Real CI-built CraftLinux system (ARM64 kernel localversion -craftlinux + Debian Plasma-look rootfs), packaged as a UEFI-bootable disk image plus AAVMF firmware. The Fabric mod downloads these assets at runtime (see README: Real Linux path)."
+          fi
+          gh release upload "$TAG" dist/* --clobber
