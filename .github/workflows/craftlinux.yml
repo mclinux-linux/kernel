@@ -51,7 +51,7 @@ jobs:
 
       - name: Syntax-check helper scripts
         run: |
-          chmod +x ci/*.sh kernel/*.sh rootfs/*.sh esp/*.sh build.sh \
+          chmod +x ci/*.sh kernel/*.sh rootfs/*.sh esp/*.sh \
             rootfs/overlay/root/config/openbox/autostart
           bash -n ci/build-all.sh
           bash -n kernel/build-kernel.sh
