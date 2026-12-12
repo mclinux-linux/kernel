@@ -1,0 +1,74 @@
+name: CraftLinux kernel
+
+# Builds the REAL CraftLinux system: AArch64 kernel + Debian/Plasma rootfs,
+# packaged as a UEFI-bootable disk image (CI only; releases are cut by
+# craftlinux-release.yml).
+#
+# Install: these files live under ci/ in the mod sources because
+# `src/` cannot contain dot-folders. Copy them (or unzip the dist zip, which
+# already places them correctly) so they land in .github/workflows/:
+#   mkdir -p .github/workflows && cp ci/craftlinux*.yml .github/workflows/
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "kernel/**"
+      - "rootfs/**"
+      - "esp/**"
+      - "ci/**"
+      - ".github/workflows/craftlinux*.yml"
+  pull_request:
+    paths:
+      - "kernel/**"
+      - "rootfs/**"
+      - "esp/**"
+      - "ci/**"
+      - ".github/workflows/craftlinux*.yml"
+  workflow_dispatch:
+    inputs:
+      kernel_version:
+        description: "Kernel version (longterm)"
+        required: false
+        default: "6.18.67"
+
+env:
+  KERNEL_VERSION: ${{ inputs.kernel_version || '6.18.67' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bc bison flex \
+            libssl-dev libelf-dev xz-utils wget mtools dosfstools fdisk \
+            e2fsprogs qemu-utils gcc-aarch64-linux-gnu debootstrap \
+            qemu-user-static qemu-efi-aarch64 imagemagick
+
+      - name: Syntax-check helper scripts
+        run: |
+          chmod +x ci/*.sh kernel/*.sh rootfs/*.sh esp/*.sh build.sh \
+            rootfs/overlay/root/config/openbox/autostart
+          bash -n ci/build-all.sh
+          bash -n kernel/build-kernel.sh
+          bash -n rootfs/build-rootfs.sh
+          bash -n esp/build-esp.sh
+
+      - name: Build kernel + rootfs + disk image
+        run: ./ci/build-all.sh
+
+      - name: Show artifacts
+        run: |
+          ls -la dist/
+          cat dist/SHA256SUMS
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: craftlinux-${{ env.KERNEL_VERSION }}
+          path: dist/
+          if-no-files-found: error
